@@ -19,6 +19,7 @@ DeepSeek is a powerful tool, but keeping it in a browser tab is not always conve
 - **Native desktop experience:** access DeepSeek from a desktop window, without browser tabs.
 - **Persistent session:** keeps your login and preferences across restarts.
 - **Cross-platform:** Windows, macOS and Linux.
+- **Two Windows formats:** classic installer and a portable `.exe` with no installation.
 - **System tray:** the app can keep running in the background; use the tray icon to show it, hide it, or quit.
 - **Automatic language:** if the system language is Spanish, the local interface is shown in Spanish; otherwise, the system language is used for the website and English for local text.
 - **Safe external links:** links that do not belong to DeepSeek open in your default browser.
@@ -29,15 +30,34 @@ DeepSeek is a powerful tool, but keeping it in a browser tab is not always conve
 
 ## 📥 **Installation**
 
-### Option 1: Download the installer (recommended)
+Each release includes a **installer** and a **portable build** for Windows. Choose whichever you prefer.
 
-Go to the [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest) page and download the package for your system:
+### Option 1: Installer (recommended for regular use)
 
-- **Windows:** `.exe` (NSIS)
-- **macOS:** `.dmg`
-- **Linux:** `.AppImage`, `.deb` or `.rpm`
+1. Download `DeepSeek Setup 1.1.0.exe` from the [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest) page.
+2. Run the file and follow the wizard.
+3. Open **DeepSeek Desktop** from the Start menu or the desktop shortcut.
 
-### Option 2: Build from source
+The installer creates shortcuts and lets you uninstall the app from “Installed apps”.
+
+### Option 2: Portable build (no installation)
+
+1. Download `DeepSeek-1.1.0-Portable.exe`.
+2. Save it to any folder or USB drive and run it directly.
+
+The portable build does not install anything or create registry entries. Keep in mind that:
+
+- It is a single self-extracting `.exe`: it unpacks to `%TEMP%` on launch, so the first start may take a little longer.
+- Data and session are stored in `%APPDATA%\DeepSeek`, just like the installer. It does not require administrator permissions.
+- It has no automatic updates: download the new version to update.
+- SmartScreen may show a warning because the file is unsigned.
+
+### Option 3: macOS and Linux
+
+- **macOS:** download the `.dmg`.
+- **Linux:** download `.AppImage`, `.deb` or `.rpm`.
+
+### Option 4: Build from source
 
 1. Clone the repository:
    ```bash
@@ -57,7 +77,8 @@ Go to the [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest) 
    ```
    You can also build a specific format:
    ```bash
-   npm run build:win       # Windows (.exe)
+   npm run build:win       # Windows: installer + portable
+   npm run build:portable  # Windows portable .exe only
    npm run build:mac       # macOS (.dmg)
    npm run build:deb       # Debian/Ubuntu (.deb)
    npm run build:rpm       # Fedora/RHEL (.rpm)
@@ -127,7 +148,14 @@ If you see an error such as `FATAL:setuid_sandbox_host.cc` or `The SUID sandbox 
 
 ## 📝 **Changelog and releases**
 
-Release notes are published in [CHANGELOG.md](CHANGELOG.md), **in Spanish first and English second**. When creating a release, use the [.github/RELEASE_NOTES_TEMPLATE.md](.github/RELEASE_NOTES_TEMPLATE.md) template to keep the same bilingual format.
+Release notes are published in [CHANGELOG.md](CHANGELOG.md), **in Spanish first and English second**. On GitHub, English is shown inside a `<details>` collapsible block so the release stays clean and Spanish is the first thing visitors see.
+
+When creating a release, use the [.github/RELEASE_NOTES_TEMPLATE.md](.github/RELEASE_NOTES_TEMPLATE.md) template to keep the same bilingual format.
+
+Each Windows release includes:
+
+- `DeepSeek Setup X.Y.Z.exe` — NSIS installer.
+- `DeepSeek-X.Y.Z-Portable.exe` — portable build with no installation.
 
 ---
 

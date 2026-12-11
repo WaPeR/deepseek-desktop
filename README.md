@@ -19,6 +19,7 @@ DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña de
 - **Experiencia nativa:** accede a DeepSeek desde una ventana de escritorio, sin pestañas del navegador.
 - **Sesión persistente:** conserva el inicio de sesión y las preferencias entre reinicios.
 - **Multiplataforma:** Windows, macOS y Linux.
+- **Dos formatos para Windows:** instalador clásico y `.exe` portable sin instalación.
 - **Bandeja del sistema:** la aplicación puede seguir abierta en segundo plano; usa el icono de la bandeja para mostrarla, ocultarla o salir.
 - **Idioma automático:** si el sistema está en castellano, la interfaz local aparece en castellano; en caso contrario, se usa el idioma del sistema para la web y el inglés para los textos locales.
 - **Enlaces externos seguros:** los enlaces que no pertenecen a DeepSeek se abren en el navegador predeterminado.
@@ -29,15 +30,34 @@ DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña de
 
 ## 📥 **Instalación**
 
-### Opción 1: Descargar el instalador (recomendado)
+Cada release incluye un **instalador** y una **versión portable** para Windows. Elige la que prefieras.
 
-Entra en la página de [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest) y descarga el paquete correspondiente a tu sistema:
+### Opción 1: Instalador (recomendado para uso habitual)
 
-- **Windows:** `.exe` (NSIS)
-- **macOS:** `.dmg`
-- **Linux:** `.AppImage`, `.deb` o `.rpm`
+1. Descarga `DeepSeek Setup 1.1.0.exe` desde la página de [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest).
+2. Ejecuta el archivo y sigue el asistente.
+3. Abre **DeepSeek Desktop** desde el menú Inicio o el acceso directo del escritorio.
 
-### Opción 2: Compilar desde el código fuente
+El instalador crea los accesos directos y permite desinstalar la aplicación desde “Aplicaciones instaladas”.
+
+### Opción 2: Versión portable (sin instalación)
+
+1. Descarga `DeepSeek-1.1.0-Portable.exe`.
+2. Guárdalo en la carpeta o unidad USB que quieras y ejecútalo directamente.
+
+La versión portable no instala nada ni crea entradas en el registro. Ten en cuenta que:
+
+- Es un único `.exe` autoextraíble: al arrancar se descomprime en `%TEMP%`, por lo que el primer inicio puede tardar algo más.
+- Los datos y la sesión se guardan en `%APPDATA%\DeepSeek`, igual que en el instalador. No necesita permisos de administrador.
+- No tiene actualización automática: para actualizar, descarga la nueva versión.
+- SmartScreen puede mostrar un aviso porque el archivo no está firmado.
+
+### Opción 3: macOS y Linux
+
+- **macOS:** descarga el `.dmg`.
+- **Linux:** descarga `.AppImage`, `.deb` o `.rpm`.
+
+### Opción 4: Compilar desde el código fuente
 
 1. Clona el repositorio:
    ```bash
@@ -57,7 +77,8 @@ Entra en la página de [Releases](https://github.com/WaPeR/deepseek-desktop/rele
    ```
    También puedes compilar un formato concreto:
    ```bash
-   npm run build:win       # Windows (.exe)
+   npm run build:win       # Windows: instalador + portable
+   npm run build:portable  # Solo el .exe portable de Windows
    npm run build:mac       # macOS (.dmg)
    npm run build:deb       # Debian/Ubuntu (.deb)
    npm run build:rpm       # Fedora/RHEL (.rpm)
@@ -127,7 +148,14 @@ Si aparece un error como `FATAL:setuid_sandbox_host.cc` o `The SUID sandbox help
 
 ## 📝 **Novedades y releases**
 
-Las notas de cada versión se publican en [CHANGELOG.md](CHANGELOG.md), **primero en castellano y después en inglés**. Al crear una release, usa la plantilla [.github/RELEASE_NOTES_TEMPLATE.md](.github/RELEASE_NOTES_TEMPLATE.md) para mantener el mismo formato bilingüe.
+Las notas de cada versión se publican en [CHANGELOG.md](CHANGELOG.md), **primero en castellano y después en inglés**. En GitHub, el inglés se muestra dentro de un desplegable `<details>` para que la release quede limpia y el castellano sea lo primero que se ve.
+
+Al crear una release, usa la plantilla [.github/RELEASE_NOTES_TEMPLATE.md](.github/RELEASE_NOTES_TEMPLATE.md) para mantener el mismo formato bilingüe.
+
+Cada release de Windows incluye:
+
+- `DeepSeek Setup X.Y.Z.exe` — instalador NSIS.
+- `DeepSeek-X.Y.Z-Portable.exe` — versión portable sin instalación.
 
 ---
 
