@@ -1,93 +1,146 @@
 # DeepSeek Desktop 🚀
 
-**DeepSeek Desktop** is a cross-platform desktop application that brings the power of [DeepSeek](https://chat.deepseek.com/), your AI companion, directly to your computer. Designed for simplicity and convenience, it allows you to interact with DeepSeek in a native desktop environment, complete with support for `localStorage` and `cookies`.
+**Español** | [English](README.en.md)
+
+**DeepSeek Desktop** es una aplicación de escritorio no oficial y multiplataforma que lleva [DeepSeek](https://chat.deepseek.com/) directamente a tu ordenador. Está pensada para ser sencilla y cómoda: abre DeepSeek en una ventana nativa, mantiene la sesión iniciada y se adapta al idioma de tu sistema.
+
+> Proyecto basado en [doxdk/deepseek-desktop](https://github.com/doxdk/deepseek-desktop), publicado bajo licencia MIT.
 
 ---
 
-## 🌟 **Why DeepSeek Desktop?**
+## 🌟 **¿Por qué DeepSeek Desktop?**
 
-Artificial intelligence has the potential to revolutionise how we interact with technology. Inspired by other AI applications, I created **DeepSeek Desktop** to make this powerful tool more accessible and user-friendly. By offering a dedicated desktop application, I aim to take DeepSeek's capabilities even further, ensuring it reaches as many people as possible.
-
----
-
-## 🖥️ **Features**
-
-- **Native Desktop Experience**: Access DeepSeek directly from your desktop, without needing a browser.
-- **Persistent Storage**: Save your preferences and data using `localStorage` and `cookies`.
-- **Cross-Platform**: Available for **Windows** (macOS and Linux support coming soon!).
-- **User-Friendly Interface**: Simple and intuitive design for seamless interaction.
-- **Official DeepSeek Logo**: A polished look that stays true to the brand.
+DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña del navegador no es lo más cómodo. Esta aplicación ofrece una ventana independiente, una bandeja del sistema y un arranque más rápido, sin renunciar a la web oficial de DeepSeek.
 
 ---
 
-## 📥 **How to Install**
+## 🖥️ **Características**
 
-### Option 1: Download the Installer (Recommended for Users)
-1. Click the button below to download the installer directly:
-   [**Download DeepSeek Desktop 1.0.0 for Windows**](https://github.com/doxdk/deepseek-desktop/releases/download/RELEASE/DeepSeek.Setup.1.0.0.exe)
-2. Run the `.exe` file and follow the on-screen instructions.
-3. Launch **DeepSeek Desktop** and start chatting with the AI!
+- **Experiencia nativa:** accede a DeepSeek desde una ventana de escritorio, sin pestañas del navegador.
+- **Sesión persistente:** conserva el inicio de sesión y las preferencias entre reinicios.
+- **Multiplataforma:** Windows, macOS y Linux.
+- **Bandeja del sistema:** la aplicación puede seguir abierta en segundo plano; usa el icono de la bandeja para mostrarla, ocultarla o salir.
+- **Idioma automático:** si el sistema está en castellano, la interfaz local aparece en castellano; en caso contrario, se usa el idioma del sistema para la web y el inglés para los textos locales.
+- **Enlaces externos seguros:** los enlaces que no pertenecen a DeepSeek se abren en el navegador predeterminado.
+- **Ventanas emergentes de inicio de sesión:** permite completar el inicio de sesión con proveedores externos (Google, Apple, etc.) en una ventana segura.
+- **Logo oficial:** conserva la identidad visual de DeepSeek.
 
-### Option 2: Build from Source (For Developers)
-If you prefer to build the application yourself, follow these steps:
+---
 
-1. Clone the repository:
+## 📥 **Instalación**
+
+### Opción 1: Descargar el instalador (recomendado)
+
+Entra en la página de [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest) y descarga el paquete correspondiente a tu sistema:
+
+- **Windows:** `.exe` (NSIS)
+- **macOS:** `.dmg`
+- **Linux:** `.AppImage`, `.deb` o `.rpm`
+
+### Opción 2: Compilar desde el código fuente
+
+1. Clona el repositorio:
    ```bash
-   git clone https://github.com/doxdk/deepseek-desktop.git
+   git clone https://github.com/WaPeR/deepseek-desktop.git
    ```
-2. Navigate to the project directory:
+2. Entra en el directorio:
    ```bash
    cd deepseek-desktop
    ```
-3. Install dependencies:
+3. Instala las dependencias:
    ```bash
    npm install
    ```
-4. Build the application:
+4. Compila para tu plataforma:
    ```bash
    npm run build
    ```
-   The installer will be generated in the `dist/` folder.
+   También puedes compilar un formato concreto:
+   ```bash
+   npm run build:win       # Windows (.exe)
+   npm run build:mac       # macOS (.dmg)
+   npm run build:deb       # Debian/Ubuntu (.deb)
+   npm run build:rpm       # Fedora/RHEL (.rpm)
+   npm run build:appimage  # AppImage portátil
+   ```
+   Los instaladores se generan en la carpeta `dist/`.
 
-5. Alternatively, run the app in development mode:
+5. Para ejecutar la aplicación en modo desarrollo:
    ```bash
    npm start
    ```
 
 ---
 
-## 🛠️ **System Requirements**
+## 🛠️ **Requisitos del sistema**
 
-- **Windows**: Windows 10 or later.
-- **macOS**: *Coming soon in version 1.0.1.*
-- **Linux**: *Coming soon in version 1.0.1.*
-
----
-
-## 🚀 **Future Plans**
-
-- **Version 1.0.1**: Enable macOS and Linux support.
-- Add more customisation options for users.
-- Improve performance and add new features based on user feedback.
+- **Windows:** Windows 10 o posterior.
+- **macOS:** macOS 10.13 o posterior.
+- **Linux:** cualquier distribución moderna compatible con AppImage, `.deb` o `.rpm`.
 
 ---
 
-## 🙏 **Acknowledgements**
+## 🌐 **Idioma**
 
-A huge thank you to everyone who supported this project, especially the contributors and early testers. Your feedback has been invaluable in shaping this release.
+La aplicación detecta el idioma del sistema al arrancar:
 
----
-
-## 📜 **License**
-
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+- Si el sistema usa **castellano** (`es-*`), la interfaz local se muestra en castellano.
+- Si usa otro idioma, la interfaz local se muestra en **inglés** y la web de DeepSeek recibe el idioma del sistema (`Accept-Language`) para que pueda adaptarse.
+- La web de DeepSeek mantiene su propio selector de idioma; si no se adapta automáticamente, puedes cambiarlo desde los ajustes de DeepSeek.
 
 ---
 
-## ❓ **Why This Project?**
+## 🔒 **Privacidad y seguridad**
 
-I created **DeepSeek Desktop** because I believe that AI tools like DeepSeek have the potential to transform how we interact with technology. By offering a desktop application, I hope to make this powerful tool more accessible and user-friendly, ensuring it reaches as many people as possible. Let's take DeepSeek to new heights together! 🚀
+- La aplicación **no recopila datos** ni incluye telemetría propia.
+- Solo carga `https://chat.deepseek.com/` y los dominios necesarios para el inicio de sesión.
+- Las ventanas nuevas se abren con aislamiento de contexto y sin integración de Node.js.
+- Los enlaces externos se abren en el navegador del sistema, no dentro de la aplicación.
+- Los permisos del navegador (notificaciones, micrófono, etc.) se limitan a los dominios de DeepSeek.
+
+> **Aviso:** esta es una aplicación no oficial y no está afiliada a DeepSeek. El uso de DeepSeek está sujeto a sus propios términos y condiciones.
 
 ---
 
-Made with ❤️ by **doxdk & La Cantera Studios**.
+## 🧰 **Solución de problemas (Linux)**
+
+### Error de sandbox en AppImage
+
+Si aparece un error como `FATAL:setuid_sandbox_host.cc` o `The SUID sandbox helper binary was found, but is not configured correctly`, suele ocurrir en sistemas con namespaces de usuario restringidos (por ejemplo, Ubuntu 24.04+).
+
+**Soluciones:**
+
+1. Ejecuta la AppImage con `--no-sandbox`:
+   ```bash
+   ./DeepSeek-1.1.0.AppImage --no-sandbox
+   ```
+2. Usa el paquete `.deb` (recomendado):
+   ```bash
+   sudo dpkg -i DeepSeek_1.1.0_amd64.deb
+   ```
+3. Habilita los namespaces de usuario no privilegiados:
+   ```bash
+   sudo sysctl -w kernel.unprivileged_userns_clone=1
+   ```
+
+---
+
+## 📝 **Novedades y releases**
+
+Las notas de cada versión se publican en [CHANGELOG.md](CHANGELOG.md), **primero en castellano y después en inglés**. Al crear una release, usa la plantilla [.github/RELEASE_NOTES_TEMPLATE.md](.github/RELEASE_NOTES_TEMPLATE.md) para mantener el mismo formato bilingüe.
+
+---
+
+## 🙏 **Agradecimientos**
+
+Gracias a [doxdk](https://github.com/doxdk) y a **La Cantera Studios** por el proyecto original, y a todas las personas que han contribuido con ideas, pruebas y correcciones.
+
+---
+
+## 📜 **Licencia**
+
+Este proyecto se distribuye bajo la **licencia MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
+---
+
+Hecho con ❤️ por **doxdk & La Cantera Studios**, con mejoras de la comunidad.

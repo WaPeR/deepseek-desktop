@@ -1,23 +1,39 @@
 {
   "name": "deepseek-desktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "electron-builder"
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:deb": "electron-builder --linux deb",
+    "build:rpm": "electron-builder --linux rpm",
+    "build:appimage": "electron-builder --linux AppImage",
+    "dist": "electron-builder -wml"
   },
-  "keywords": [],
+  "keywords": [
+    "deepseek",
+    "desktop",
+    "electron",
+    "ai",
+    "chat"
+  ],
   "author": "doxdk",
-  "license": "ISC",
-  "description": "A desktop version of DeepSeek, an AI-powered application that provides intelligent assistance and interaction. This application allows users to access DeepSeek's chat interface directly from their desktop, with support for local storage and cookies.",
+  "contributors": [
+    "WaPeR"
+  ],
+  "license": "MIT",
+  "description": "Aplicación de escritorio no oficial para DeepSeek, con soporte para Windows, macOS y Linux, bandeja del sistema e interfaz localizada.",
   "devDependencies": {
-    "electron": "^34.0.1",
-    "electron-builder": "^24.6.3"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/doxdk/deepseek-desktop"
+    "url": "https://github.com/WaPeR/deepseek-desktop"
   },
   "build": {
     "appId": "com.doxdk.deepseek",
@@ -29,19 +45,36 @@
     "files": [
       "main.js",
       "index.html",
-      "preload.js",
       "deepseek-logo.png"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        "nsis"
+      ],
       "icon": "deepseek-logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     },
     "mac": {
-      "target": "dmg",
-      "icon": "deepseek-logo.png"
+      "target": [
+        "dmg"
+      ],
+      "icon": "deepseek-logo.png",
+      "category": "public.app-category.utilities"
     },
     "linux": {
-      "target": "AppImage",
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Utility",
+      "executableName": "deepseek-desktop",
+      "maintainer": "doxdk <doxdk@users.noreply.github.com>",
       "icon": "deepseek-logo.png"
     }
   }
