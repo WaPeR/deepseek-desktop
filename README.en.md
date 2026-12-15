@@ -50,7 +50,7 @@ The installer creates shortcuts and lets you uninstall the app from “Installed
 The portable build does not install anything or create registry entries. Keep in mind that:
 
 - It is a single self-extracting `.exe`: it unpacks to `%TEMP%` on launch, so the first start may take a little longer.
-- Data and session are stored in `%APPDATA%\DeepSeek`, just like the installer. It does not require administrator permissions.
+- Data and session are stored in `%APPDATA%\deepseek-desktop`, just like the installer. It does not require administrator permissions.
 - It has no automatic updates: download the new version to update.
 - SmartScreen may show a warning because the file is unsigned.
 

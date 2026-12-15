@@ -50,7 +50,7 @@ El instalador crea los accesos directos y permite desinstalar la aplicación des
 La versión portable no instala nada ni crea entradas en el registro. Ten en cuenta que:
 
 - Es un único `.exe` autoextraíble: al arrancar se descomprime en `%TEMP%`, por lo que el primer inicio puede tardar algo más.
-- Los datos y la sesión se guardan en `%APPDATA%\DeepSeek`, igual que en el instalador. No necesita permisos de administrador.
+- Los datos y la sesión se guardan en `%APPDATA%\deepseek-desktop`, igual que en el instalador. No necesita permisos de administrador.
 - No tiene actualización automática: para actualizar, descarga la nueva versión.
 - SmartScreen puede mostrar un aviso porque el archivo no está firmado.
 

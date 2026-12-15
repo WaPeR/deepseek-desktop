@@ -34,7 +34,7 @@ All changes are documented in Spanish first and English second. On GitHub, Engli
 - **Página de error localizada:** si no hay conexión, se muestra una página propia en castellano o inglés con opción de reintentar o abrir DeepSeek en el navegador.
 - **Ventanas de inicio de sesión:** se permite el inicio de sesión con proveedores externos en ventanas aisladas y seguras.
 - **Enlaces externos:** los enlaces ajenos a DeepSeek se abren en el navegador predeterminado.
-- **Dos formatos de distribución para Windows:** instalador clásico (NSIS) y `.exe` portable sin instalación. La versión portable guarda sus datos en `%APPDATA%\DeepSeek`, igual que el instalador.
+- **Dos formatos de distribución para Windows:** instalador clásico (NSIS) y `.exe` portable sin instalación. La versión portable guarda sus datos en `%APPDATA%\deepseek-desktop`, igual que el instalador.
 - **Empaquetado multiplataforma:** scripts y objetivos para Windows (NSIS y portable), macOS (DMG), Linux (AppImage, DEB y RPM).
 
 #### Correcciones y mejoras
@@ -60,7 +60,7 @@ All changes are documented in Spanish first and English second. On GitHub, Engli
 - **Localized error page:** when there is no connection, a local page is shown in Spanish or English with options to retry or open DeepSeek in the browser.
 - **Login windows:** external provider sign-in is supported in isolated, secure windows.
 - **External links:** links outside DeepSeek open in the default browser.
-- **Two Windows distribution formats:** classic NSIS installer and a portable `.exe` with no installation. The portable build stores its data in `%APPDATA%\DeepSeek`, just like the installer.
+- **Two Windows distribution formats:** classic NSIS installer and a portable `.exe` with no installation. The portable build stores its data in `%APPDATA%\deepseek-desktop`, just like the installer.
 - **Cross-platform packaging:** scripts and targets for Windows (NSIS and portable), macOS (DMG), Linux (AppImage, DEB and RPM).
 
 #### Fixes and improvements
