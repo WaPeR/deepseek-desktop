@@ -5,6 +5,22 @@ All changes are documented in Spanish first and English second. On GitHub, Engli
 
 ---
 
+## [Sin publicar] / [Unreleased]
+
+### 🇪🇸 Castellano
+
+#### Correcciones y mejoras
+
+- **Menú contextual:** al hacer clic derecho en un campo de texto aparecen Cortar, Copiar, Pegar, Deshacer, Rehacer y Seleccionar todo; sobre texto seleccionado, Copiar; y sobre un enlace, la opción de abrirlo en el navegador. Antes no aparecía ningún menú porque Electron no lo incluye por defecto.
+
+### 🇬🇧 English
+
+#### Fixes and improvements
+
+- **Context menu:** right-clicking a text field now shows Cut, Copy, Paste, Undo, Redo and Select All; on selected text, Copy; and on a link, the option to open it in the browser. Previously no menu appeared because Electron does not provide one by default.
+
+---
+
 ## [1.1.0] — 2026-12-11
 
 ### 🇪🇸 Castellano

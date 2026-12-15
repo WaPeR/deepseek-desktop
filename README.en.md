@@ -23,6 +23,7 @@ DeepSeek is a powerful tool, but keeping it in a browser tab is not always conve
 - **System tray:** the app can keep running in the background; use the tray icon to show it, hide it, or quit.
 - **Automatic language:** if the system language is Spanish, the local interface is shown in Spanish; otherwise, the system language is used for the website and English for local text.
 - **Safe external links:** links that do not belong to DeepSeek open in your default browser.
+- **Context menu:** right-click to cut, copy, paste and select text, and to open links in the browser.
 - **Login pop-ups:** supports signing in with external providers (Google, Apple, etc.) in a secure window.
 - **Official logo:** keeps DeepSeek's visual identity.
 

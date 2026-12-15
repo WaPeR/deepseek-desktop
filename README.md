@@ -23,6 +23,7 @@ DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña de
 - **Bandeja del sistema:** la aplicación puede seguir abierta en segundo plano; usa el icono de la bandeja para mostrarla, ocultarla o salir.
 - **Idioma automático:** si el sistema está en castellano, la interfaz local aparece en castellano; en caso contrario, se usa el idioma del sistema para la web y el inglés para los textos locales.
 - **Enlaces externos seguros:** los enlaces que no pertenecen a DeepSeek se abren en el navegador predeterminado.
+- **Menú contextual:** clic derecho para cortar, copiar, pegar y seleccionar texto, además de abrir enlaces en el navegador.
 - **Ventanas emergentes de inicio de sesión:** permite completar el inicio de sesión con proveedores externos (Google, Apple, etc.) en una ventana segura.
 - **Logo oficial:** conserva la identidad visual de DeepSeek.
 

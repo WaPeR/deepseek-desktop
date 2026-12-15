@@ -90,6 +90,7 @@ const STRINGS = {
     fullscreen: 'Pantalla completa',
     minimize: 'Minimizar',
     close: 'Cerrar',
+    openLink: 'Abrir enlace en el navegador',
     hideOthers: 'Ocultar las demás',
     showAll: 'Mostrar todo',
     aboutTitle: 'Acerca de',
@@ -126,6 +127,7 @@ const STRINGS = {
     fullscreen: 'Toggle Full Screen',
     minimize: 'Minimize',
     close: 'Close',
+    openLink: 'Open link in browser',
     hideOthers: 'Hide Others',
     showAll: 'Show All',
     aboutTitle: 'About',
@@ -306,6 +308,54 @@ function handleDidFailLoad(
   if (!isMainFrame || errorCode === -3 || showingErrorPage) return;
   if (validatedURL && validatedURL.startsWith('file://')) return;
   showErrorPage(errorCode, errorDescription);
+}
+
+function buildContextMenuTemplate(params) {
+  const template = [];
+  const hasSelection = params.selectionText.trim().length > 0;
+
+  if (params.isEditable) {
+    template.push(
+      { role: 'undo', label: t.undo, enabled: params.editFlags.canUndo },
+      { role: 'redo', label: t.redo, enabled: params.editFlags.canRedo },
+      { type: 'separator' },
+      { role: 'cut', label: t.cut, enabled: params.editFlags.canCut },
+      { role: 'copy', label: t.copy, enabled: params.editFlags.canCopy },
+      { role: 'paste', label: t.paste, enabled: params.editFlags.canPaste },
+      {
+        role: 'selectAll',
+        label: t.selectAll,
+        enabled: params.editFlags.canSelectAll,
+      }
+    );
+  } else if (hasSelection) {
+    template.push(
+      { role: 'copy', label: t.copy },
+      { type: 'separator' },
+      { role: 'selectAll', label: t.selectAll }
+    );
+  }
+
+  if (params.linkURL) {
+    if (template.length) template.push({ type: 'separator' });
+    template.push({
+      label: t.openLink,
+      click: () => openExternalSafe(params.linkURL),
+    });
+  }
+
+  return template;
+}
+
+function attachContextMenu(contents) {
+  contents.on('context-menu', (event, params) => {
+    const template = buildContextMenuTemplate(params);
+    if (!template.length) return;
+    const window = BrowserWindow.fromWebContents(contents);
+    Menu.buildFromTemplate(template).popup({
+      window: window || undefined,
+    });
+  });
 }
 
 function createMainWindow() {
@@ -527,6 +577,7 @@ if (!gotTheLock) {
 
   app.on('web-contents-created', (event, contents) => {
     contents.on('will-attach-webview', (event) => event.preventDefault());
+    attachContextMenu(contents);
   });
 
   app.on('window-all-closed', () => {
