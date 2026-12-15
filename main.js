@@ -5,15 +5,23 @@ const {
   Tray,
   dialog,
   nativeImage,
+  screen,
   session,
   shell,
 } = require('electron');
+const fs = require('fs');
 const path = require('path');
 
 const APP_ID = 'com.doxdk.deepseek';
 const APP_NAME = 'DeepSeek Desktop';
 const HOME_URL = 'https://chat.deepseek.com/';
 const ICON_PATH = path.join(__dirname, 'deepseek-logo.png');
+
+const DEFAULT_WIDTH = 1280;
+const DEFAULT_HEIGHT = 800;
+const MIN_WIDTH = 800;
+const MIN_HEIGHT = 600;
+const WINDOW_STATE_FILE = 'window-state.json';
 
 const AUTH_HOSTS = [
   'accounts.google.com',
@@ -310,6 +318,70 @@ function handleDidFailLoad(
   showErrorPage(errorCode, errorDescription);
 }
 
+function getWindowStatePath() {
+  return path.join(app.getPath('userData'), WINDOW_STATE_FILE);
+}
+
+function loadWindowState() {
+  try {
+    const raw = fs.readFileSync(getWindowStatePath(), 'utf8');
+    const state = JSON.parse(raw);
+    const width = Number(state.width);
+    const height = Number(state.height);
+    if (!Number.isFinite(width) || !Number.isFinite(height)) return null;
+
+    const bounds = {
+      width: Math.max(MIN_WIDTH, Math.round(width)),
+      height: Math.max(MIN_HEIGHT, Math.round(height)),
+      maximized: state.maximized === true,
+    };
+
+    const x = Number(state.x);
+    const y = Number(state.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return bounds;
+
+    // Solo se restaura la posición si la ventana sigue siendo visible en
+    // algún monitor; si se desconectó una pantalla, se usa la posición
+    // predeterminada para no abrirla fuera de la vista.
+    const isVisible = screen.getAllDisplays().some(({ workArea }) => {
+      const visibleWidth =
+        Math.min(x + bounds.width, workArea.x + workArea.width) -
+        Math.max(x, workArea.x);
+      const visibleHeight =
+        Math.min(y + bounds.height, workArea.y + workArea.height) -
+        Math.max(y, workArea.y);
+      return visibleWidth >= 100 && visibleHeight >= 50;
+    });
+
+    if (isVisible) {
+      bounds.x = Math.round(x);
+      bounds.y = Math.round(y);
+    }
+    return bounds;
+  } catch {
+    return null;
+  }
+}
+
+function saveWindowState(window) {
+  if (!window || window.isDestroyed()) return;
+  try {
+    const bounds = window.getNormalBounds();
+    const state = {
+      x: bounds.x,
+      y: bounds.y,
+      width: bounds.width,
+      height: bounds.height,
+      maximized: window.isMaximized(),
+    };
+    const file = getWindowStatePath();
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(state), 'utf8');
+  } catch (error) {
+    console.warn('No se pudo guardar el tamaño de la ventana.', error.message);
+  }
+}
+
 function buildContextMenuTemplate(params) {
   const template = [];
   const hasSelection = params.selectionText.trim().length > 0;
@@ -359,11 +431,12 @@ function attachContextMenu(contents) {
 }
 
 function createMainWindow() {
-  mainWindow = new BrowserWindow({
-    width: 1280,
-    height: 800,
-    minWidth: 800,
-    minHeight: 600,
+  const windowState = loadWindowState();
+  const windowOptions = {
+    width: windowState ? windowState.width : DEFAULT_WIDTH,
+    height: windowState ? windowState.height : DEFAULT_HEIGHT,
+    minWidth: MIN_WIDTH,
+    minHeight: MIN_HEIGHT,
     title: APP_NAME,
     icon: ICON_PATH,
     backgroundColor: '#0b0d14',
@@ -378,10 +451,19 @@ function createMainWindow() {
       devTools: !app.isPackaged,
       spellcheck: true,
     },
-  });
+  };
+
+  if (windowState && windowState.x !== undefined) {
+    windowOptions.x = windowState.x;
+    windowOptions.y = windowState.y;
+  }
+
+  mainWindow = new BrowserWindow(windowOptions);
 
   mainWindow.once('ready-to-show', () => {
-    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.show();
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    if (windowState && windowState.maximized) mainWindow.maximize();
+    mainWindow.show();
   });
 
   mainWindow.webContents.setWindowOpenHandler(handleWindowOpen);
@@ -398,6 +480,7 @@ function createMainWindow() {
   );
 
   mainWindow.on('close', (event) => {
+    saveWindowState(mainWindow);
     // Sin bandeja no habría forma de recuperar la ventana: en ese caso se cierra.
     if (!isQuitting && tray) {
       event.preventDefault();

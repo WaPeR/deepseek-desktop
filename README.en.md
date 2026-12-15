@@ -18,6 +18,7 @@ DeepSeek is a powerful tool, but keeping it in a browser tab is not always conve
 
 - **Native desktop experience:** access DeepSeek from a desktop window, without browser tabs.
 - **Persistent session:** keeps your login and preferences across restarts.
+- **Persistent window:** remembers the size, position and maximized state; the first launch opens at 1280 × 800.
 - **Cross-platform:** Windows, macOS and Linux.
 - **Two Windows formats:** classic installer and a portable `.exe` with no installation.
 - **System tray:** the app can keep running in the background; use the tray icon to show it, hide it, or quit.
@@ -35,7 +36,7 @@ Each release includes a **installer** and a **portable build** for Windows. Choo
 
 ### Option 1: Installer (recommended for regular use)
 
-1. Download `DeepSeek Setup 1.1.0.exe` from the [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest) page.
+1. Download `DeepSeek Setup 1.1.1.exe` from the [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest) page.
 2. Run the file and follow the wizard.
 3. Open **DeepSeek Desktop** from the Start menu or the desktop shortcut.
 
@@ -43,7 +44,7 @@ The installer creates shortcuts and lets you uninstall the app from “Installed
 
 ### Option 2: Portable build (no installation)
 
-1. Download `DeepSeek-1.1.0-Portable.exe`.
+1. Download `DeepSeek-1.1.1-Portable.exe`.
 2. Save it to any folder or USB drive and run it directly.
 
 The portable build does not install anything or create registry entries. Keep in mind that:
@@ -134,11 +135,11 @@ If you see an error such as `FATAL:setuid_sandbox_host.cc` or `The SUID sandbox 
 
 1. Run the AppImage with `--no-sandbox`:
    ```bash
-   ./DeepSeek-1.1.0.AppImage --no-sandbox
+   ./DeepSeek-1.1.1.AppImage --no-sandbox
    ```
 2. Use the `.deb` package (recommended):
    ```bash
-   sudo dpkg -i DeepSeek_1.1.0_amd64.deb
+   sudo dpkg -i DeepSeek_1.1.1_amd64.deb
    ```
 3. Enable unprivileged user namespaces:
    ```bash

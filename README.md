@@ -18,6 +18,7 @@ DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña de
 
 - **Experiencia nativa:** accede a DeepSeek desde una ventana de escritorio, sin pestañas del navegador.
 - **Sesión persistente:** conserva el inicio de sesión y las preferencias entre reinicios.
+- **Ventana persistente:** recuerda el tamaño, la posición y el estado maximizado; la primera vez abre a 1280 × 800.
 - **Multiplataforma:** Windows, macOS y Linux.
 - **Dos formatos para Windows:** instalador clásico y `.exe` portable sin instalación.
 - **Bandeja del sistema:** la aplicación puede seguir abierta en segundo plano; usa el icono de la bandeja para mostrarla, ocultarla o salir.
@@ -35,7 +36,7 @@ Cada release incluye un **instalador** y una **versión portable** para Windows.
 
 ### Opción 1: Instalador (recomendado para uso habitual)
 
-1. Descarga `DeepSeek Setup 1.1.0.exe` desde la página de [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest).
+1. Descarga `DeepSeek Setup 1.1.1.exe` desde la página de [Releases](https://github.com/WaPeR/deepseek-desktop/releases/latest).
 2. Ejecuta el archivo y sigue el asistente.
 3. Abre **DeepSeek Desktop** desde el menú Inicio o el acceso directo del escritorio.
 
@@ -43,7 +44,7 @@ El instalador crea los accesos directos y permite desinstalar la aplicación des
 
 ### Opción 2: Versión portable (sin instalación)
 
-1. Descarga `DeepSeek-1.1.0-Portable.exe`.
+1. Descarga `DeepSeek-1.1.1-Portable.exe`.
 2. Guárdalo en la carpeta o unidad USB que quieras y ejecútalo directamente.
 
 La versión portable no instala nada ni crea entradas en el registro. Ten en cuenta que:
@@ -134,11 +135,11 @@ Si aparece un error como `FATAL:setuid_sandbox_host.cc` o `The SUID sandbox help
 
 1. Ejecuta la AppImage con `--no-sandbox`:
    ```bash
-   ./DeepSeek-1.1.0.AppImage --no-sandbox
+   ./DeepSeek-1.1.1.AppImage --no-sandbox
    ```
 2. Usa el paquete `.deb` (recomendado):
    ```bash
-   sudo dpkg -i DeepSeek_1.1.0_amd64.deb
+   sudo dpkg -i DeepSeek_1.1.1_amd64.deb
    ```
 3. Habilita los namespaces de usuario no privilegiados:
    ```bash

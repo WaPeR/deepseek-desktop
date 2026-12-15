@@ -5,18 +5,20 @@ All changes are documented in Spanish first and English second. On GitHub, Engli
 
 ---
 
-## [Sin publicar] / [Unreleased]
+## [1.1.1] — 2026-12-15
 
 ### 🇪🇸 Castellano
 
-#### Correcciones y mejoras
+#### Novedades
 
+- **Ventana persistente:** la aplicación recuerda el tamaño, la posición y si la ventana estaba maximizada. Al volver a abrirla se restaura ese estado; la primera vez usa 1280 × 800. Si la posición guardada ya no es visible (por ejemplo, tras desconectar un monitor), se abre en la posición predeterminada.
 - **Menú contextual:** al hacer clic derecho en un campo de texto aparecen Cortar, Copiar, Pegar, Deshacer, Rehacer y Seleccionar todo; sobre texto seleccionado, Copiar; y sobre un enlace, la opción de abrirlo en el navegador. Antes no aparecía ningún menú porque Electron no lo incluye por defecto.
 
 ### 🇬🇧 English
 
-#### Fixes and improvements
+#### What's new
 
+- **Persistent window:** the app remembers the size, position and maximized state. Reopening it restores that state; the first launch uses 1280 × 800. If the saved position is no longer visible (for example, after disconnecting a monitor), it opens at the default position.
 - **Context menu:** right-clicking a text field now shows Cut, Copy, Paste, Undo, Redo and Select All; on selected text, Copy; and on a link, the option to open it in the browser. Previously no menu appeared because Electron does not provide one by default.
 
 ---
