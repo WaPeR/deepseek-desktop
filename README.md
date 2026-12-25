@@ -29,7 +29,7 @@ DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña de
 - **Bandeja del sistema:** la aplicación puede seguir abierta en segundo plano; el menú de la bandeja permite mostrar, ocultar, recargar, ver “Acerca de” y salir. Cerrar la ventana la oculta en la bandeja.
 - **Idioma automático:** si el sistema está en castellano, la interfaz local aparece en castellano y la web en español; en cualquier otro idioma, la web sigue el idioma del sistema y los textos locales aparecen en inglés.
 - **Enlaces externos seguros:** los enlaces ajenos a DeepSeek se abren en el navegador del sistema.
-- **Ventanas emergentes de inicio de sesión:** solo se permiten las ventanas de proveedores de autenticación (Apple, Google, Microsoft y GitHub) dentro de la aplicación.
+- **Ventanas emergentes de inicio de sesión:** solo se permiten las ventanas de proveedores de autenticación (Apple y Google) dentro de la aplicación; los enlaces a GitHub y otros sitios se abren en el navegador del sistema.
 - **Menú contextual localizado:** clic derecho para deshacer, rehacer, cortar, copiar, pegar, seleccionar todo y abrir enlaces en el navegador.
 - **Página de error localizada:** si falla la carga de DeepSeek, muestra una página propia con el código de error, botón para reintentar y opción de abrir DeepSeek en el navegador.
 - **Permisos restringidos:** notificaciones y reproducción automática solo en DeepSeek y proveedores de autenticación; cámara y micrófono solo en DeepSeek; el resto se deniega.
@@ -125,8 +125,8 @@ La aplicación detecta el idioma del sistema al arrancar:
 Cada release incluye un archivo `SHA256SUMS.txt`. Para la versión **1.5.0**:
 
 ```text
-d8ed9826067ce7d40e01373259a49e3256945a4c8beae91937b2aa3395b5edee  DeepSeek-1.5.0-Setup.exe
-81b1f4988c18594e44564cbcfd2204ecf8a72ee98a1ad1b57e0b2add9c8206b3  DeepSeek-1.5.0-Portable.exe
+0bb43cafbc5902cb691e4c52bbd03e021d3a6f6306b6b01659db1762b490a29b  DeepSeek-1.5.0-Setup.exe
+c3c625f299cba8df57d9912929da22fe972e7b8f82095c699bcde728dcb0a8a6  DeepSeek-1.5.0-Portable.exe
 ```
 
 En Windows puedes comprobarlos con PowerShell:

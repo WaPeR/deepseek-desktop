@@ -9,11 +9,7 @@
       "https://*.deepseek.com",
       "https://appleid.apple.com",
       "https://idmsa.apple.com",
-      "https://accounts.google.com",
-      "https://login.live.com",
-      "https://login.microsoftonline.com",
-      "https://github.com",
-      "https://*.github.com"
+      "https://accounts.google.com"
     ]
   },
   "permissions": ["allow-show-context-menu"]

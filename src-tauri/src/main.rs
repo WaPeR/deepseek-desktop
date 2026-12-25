@@ -21,9 +21,7 @@ const AUTH_HOSTS: &[&str] = &[
     "accounts.google.com",
     "appleid.apple.com",
     "idmsa.apple.com",
-    "login.live.com",
-    "login.microsoftonline.com",
-    "github.com",
+    "accounts.google.com",
 ];
 
 struct AppState {
@@ -64,9 +62,7 @@ const EXTERNAL_LINKS_SCRIPT: &str = r#"
     'accounts.google.com',
     'appleid.apple.com',
     'idmsa.apple.com',
-    'login.live.com',
-    'login.microsoftonline.com',
-    'github.com'
+    'accounts.google.com'
   ];
   var SENTINEL = 'https://deepseek-desktop-external.invalid/open?url=';
 

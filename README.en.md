@@ -29,7 +29,7 @@ DeepSeek is a powerful tool, but keeping it in a browser tab is not always conve
 - **System tray:** the app can keep running in the background; the tray menu lets you show, hide, reload, open “About” and quit. Closing the window hides it in the tray.
 - **Automatic language:** if the system language is Spanish, the local interface is shown in Spanish and the website opens in Spanish; for any other language, the website follows the system language and local text is shown in English.
 - **Safe external links:** links outside DeepSeek open in the system browser.
-- **Login pop-ups:** only authentication provider windows (Apple, Google, Microsoft and GitHub) are allowed inside the application.
+- **Login pop-ups:** only authentication provider windows (Apple and Google) are allowed inside the application; GitHub and other links open in the system browser.
 - **Localized context menu:** right-click to undo, redo, cut, copy, paste, select all and open links in the browser.
 - **Localized error page:** if DeepSeek fails to load, a local page shows the error code, a retry button and an option to open DeepSeek in the browser.
 - **Restricted permissions:** notifications and autoplay only on DeepSeek and authentication providers; camera and microphone only on DeepSeek; everything else is denied.
@@ -125,8 +125,8 @@ The application detects the system language at startup:
 Each release includes a `SHA256SUMS.txt` file. For version **1.5.0**:
 
 ```text
-d8ed9826067ce7d40e01373259a49e3256945a4c8beae91937b2aa3395b5edee  DeepSeek-1.5.0-Setup.exe
-81b1f4988c18594e44564cbcfd2204ecf8a72ee98a1ad1b57e0b2add9c8206b3  DeepSeek-1.5.0-Portable.exe
+0bb43cafbc5902cb691e4c52bbd03e021d3a6f6306b6b01659db1762b490a29b  DeepSeek-1.5.0-Setup.exe
+c3c625f299cba8df57d9912929da22fe972e7b8f82095c699bcde728dcb0a8a6  DeepSeek-1.5.0-Portable.exe
 ```
 
 On Windows you can verify them with PowerShell:
