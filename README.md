@@ -125,8 +125,8 @@ La aplicación detecta el idioma del sistema al arrancar:
 Cada release incluye un archivo `SHA256SUMS.txt`. Para la versión **1.5.0**:
 
 ```text
-d6018207a0e490a2f7a995bea781586605841a66018dea3ed91b9a15db3968d3  DeepSeek-1.5.0-Setup.exe
-6c2475cc53cc4236d0a8a4042c260c5fde85ccdbd7af2386a58792ebb43729ef  DeepSeek-1.5.0-Portable.exe
+d8ed9826067ce7d40e01373259a49e3256945a4c8beae91937b2aa3395b5edee  DeepSeek-1.5.0-Setup.exe
+81b1f4988c18594e44564cbcfd2204ecf8a72ee98a1ad1b57e0b2add9c8206b3  DeepSeek-1.5.0-Portable.exe
 ```
 
 En Windows puedes comprobarlos con PowerShell:
