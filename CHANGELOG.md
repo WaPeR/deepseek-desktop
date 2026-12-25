@@ -5,6 +5,44 @@ All changes are documented in Spanish first and English second. On GitHub, Engli
 
 ---
 
+## [1.5.0] — 2026-12-25
+
+### 🇪🇸 Castellano
+
+#### Novedades
+
+- **Reescritura con Rust y Tauri 2:** la aplicación deja Electron y pasa a usar Rust como lenguaje del núcleo y Tauri 2 como framework sobre el webview nativo del sistema (WebView2 en Windows). El proyecto original en Electron fue creado por doxdk; esta versión Tauri/Rust está hecha por WaPeR.
+- **Aplicación final “DeepSeek Desktop”:** se elimina la etapa de prototipo. Identificador/AUMID `com.waper.deepseek` y versión 1.5.0.
+- **Windows:** instalador NSIS (`DeepSeek-1.5.0-Setup.exe`) y portable (`DeepSeek-1.5.0-Portable.exe`), con `SHA256SUMS.txt`.
+- **Funciones mantenidas y portadas:** sesión persistente, estado de ventana, instancia única, bandeja del sistema con cierre a bandeja, menú contextual localizado, diálogo “Acerca de”, página de error localizada, descargas en la carpeta Descargas, enlaces externos en el navegador del sistema, ventanas de login restringidas a proveedores de autenticación y permisos restringidos.
+- **Localización:** interfaz local en español si el sistema está en español; en inglés para el resto, mientras la web sigue el idioma del sistema.
+- **Documentación:** README bilingüe actualizado para la versión Tauri/Rust, con SHA256 de los artefactos.
+
+#### Notas
+
+- **macOS y Linux:** pendientes de hacer; no hay builds para esos sistemas.
+- Los ejecutables no están firmados; SmartScreen puede mostrar un aviso.
+- Notas completas y hashes: [docs/releases/v1.5.0.md](docs/releases/v1.5.0.md).
+
+### 🇬🇧 English
+
+#### What's new
+
+- **Rewritten with Rust and Tauri 2:** the application moves away from Electron and uses Rust for the core and Tauri 2 over the system's native webview (WebView2 on Windows). The original Electron project was created by doxdk; this Tauri/Rust version is made by WaPeR.
+- **Final “DeepSeek Desktop” application:** the prototype stage is over. Identifier/AUMID `com.waper.deepseek` and version 1.5.0.
+- **Windows:** NSIS installer (`DeepSeek-1.5.0-Setup.exe`) and portable build (`DeepSeek-1.5.0-Portable.exe`), with `SHA256SUMS.txt`.
+- **Carried-over features:** persistent session, window state, single instance, system tray with close-to-tray, localized context menu, “About” dialog, localized error page, downloads to the Downloads folder, external links in the system browser, login windows restricted to authentication providers and restricted permissions.
+- **Localization:** local interface in Spanish when the system is in Spanish; English otherwise, while the website follows the system language.
+- **Documentation:** bilingual README updated for the Tauri/Rust version, with artifact SHA256 hashes.
+
+#### Notes
+
+- **macOS and Linux:** pending; there are no builds for those systems.
+- The executables are unsigned; SmartScreen may show a warning.
+- Full notes and hashes: [docs/releases/v1.5.0.md](docs/releases/v1.5.0.md).
+
+---
+
 ## [1.1.1] — 2026-12-15
 
 ### 🇪🇸 Castellano

@@ -10,9 +10,10 @@
 
 ### Contenido del paquete
 
-- `DeepSeek Setup X.Y.Z.exe` — instalador NSIS para Windows.
+- `DeepSeek-X.Y.Z-Setup.exe` — instalador NSIS para Windows.
 - `DeepSeek-X.Y.Z-Portable.exe` — versión portable para Windows, sin instalación.
-- Formatos adicionales para macOS y Linux, si se compilan.
+- `SHA256SUMS.txt` — hashes SHA256 de los ejecutables.
+- macOS y Linux: pendientes de hacer (sin builds todavía).
 
 ### Notas
 
@@ -38,9 +39,10 @@
 
 ### Package contents
 
-- `DeepSeek Setup X.Y.Z.exe` — NSIS installer for Windows.
+- `DeepSeek-X.Y.Z-Setup.exe` — NSIS installer for Windows.
 - `DeepSeek-X.Y.Z-Portable.exe` — portable Windows build with no installation.
-- Additional macOS and Linux formats, when built.
+- `SHA256SUMS.txt` — SHA256 hashes of the executables.
+- macOS and Linux: pending (no builds yet).
 
 ### Notes
 
