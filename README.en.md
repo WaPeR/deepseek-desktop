@@ -34,7 +34,6 @@ DeepSeek is a powerful tool, but keeping it in a browser tab is not always conve
 - **Localized error page:** if DeepSeek fails to load, a local page shows the error code, a retry button and an option to open DeepSeek in the browser.
 - **Restricted permissions:** notifications and autoplay only on DeepSeek and authentication providers; camera and microphone only on DeepSeek; everything else is denied.
 - **Downloads:** downloaded files are saved to the system Downloads folder.
-- **About dialog:** localized dialog mentioning WaPeR, the original doxdk project and the installed version.
 
 ---
 

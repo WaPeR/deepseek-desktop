@@ -34,7 +34,6 @@ DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña de
 - **Página de error localizada:** si falla la carga de DeepSeek, muestra una página propia con el código de error, botón para reintentar y opción de abrir DeepSeek en el navegador.
 - **Permisos restringidos:** notificaciones y reproducción automática solo en DeepSeek y proveedores de autenticación; cámara y micrófono solo en DeepSeek; el resto se deniega.
 - **Descargas:** los archivos descargados se guardan en la carpeta Descargas del sistema.
-- **Acerca de:** diálogo localizado con referencia a WaPeR, al proyecto original de doxdk y a la versión instalada.
 
 ---
 
