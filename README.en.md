@@ -83,22 +83,6 @@ The portable build does not install anything or create registry entries. Keep in
 
 There are **no builds** for macOS or Linux yet. They are pending future work; the application is intended to be portable to those systems with Tauri, but so far it has only been tested and packaged for Windows.
 
-### Download verification (SHA256)
-
-Each release includes a `SHA256SUMS.txt` file. For version **1.5.0**:
-
-```text
-0bb43cafbc5902cb691e4c52bbd03e021d3a6f6306b6b01659db1762b490a29b  DeepSeek-1.5.0-Setup.exe
-c3c625f299cba8df57d9912929da22fe972e7b8f82095c699bcde728dcb0a8a6  DeepSeek-1.5.0-Portable.exe
-```
-
-On Windows you can verify them with PowerShell:
-
-```powershell
-Get-FileHash .\DeepSeek-1.5.0-Setup.exe -Algorithm SHA256
-Get-FileHash .\DeepSeek-1.5.0-Portable.exe -Algorithm SHA256
-```
-
 ## Usage
 
 - On launch, the official DeepSeek website loads in its own window; sign in with your account just as you would in a browser (Google and Apple included).
@@ -139,12 +123,6 @@ Requirements: stable Rust (MSVC on Windows), WebView2 Runtime and, optionally, N
    npx --yes @tauri-apps/cli@2 build
    ```
    Artifacts are generated in `target/release/deepseek-desktop.exe` and `target/release/bundle/nsis/`.
-
-## Notes
-
-- **Platform status:** Windows available (installer and portable build); macOS and Linux pending, no builds yet.
-- **Changelog and releases:** release notes are published in [CHANGELOG.md](CHANGELOG.md); full 1.5.0 notes are available in [docs/releases/v1.5.0.md](docs/releases/v1.5.0.md). Each Windows release includes `DeepSeek-1.5.0-Setup.exe`, `DeepSeek-1.5.0-Portable.exe` and `SHA256SUMS.txt`.
-- **No automatic updates:** download the new version to update.
 
 ## Credits
 
