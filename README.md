@@ -1,25 +1,39 @@
-# DeepSeek Desktop 🚀
+<p align="center">
+  <img src="src-tauri/icons/icon.png" alt="Icono de DeepSeek Desktop" width="96" height="96">
+</p>
 
-**Español** | [English](README.en.md)
+<h1 align="center">DeepSeek Desktop</h1>
+
+<p align="center"><strong>DeepSeek en una ventana propia, ligera y nativa con Rust + Tauri 2.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/WaPeR/deepseek-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/WaPeR/deepseek-desktop?color=7b5cff&amp;label=release" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ee6a8" alt="Licencia: MIT"></a>
+  <a href="#requisitos"><img src="https://img.shields.io/badge/platform-Windows-0078d4" alt="Plataforma: Windows"></a>
+  <a href="#desarrollo"><img src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%202-dea584?logo=rust&amp;logoColor=white" alt="Hecho con Rust + Tauri 2"></a>
+</p>
+
+<p align="center"><strong>Español</strong> · <a href="README.en.md">English</a></p>
+
+## Capturas
+
+<p align="center">
+  <img src="docs/screenshot.png" width="82%" alt="DeepSeek Desktop 1.5.0 mostrando la pantalla de inicio de sesión de DeepSeek">
+</p>
+
+<p align="center"><em>Inicio de sesión de DeepSeek en la ventana propia de la aplicación (Windows).</em></p>
+
+## Qué es
 
 **DeepSeek Desktop** es una aplicación de escritorio no oficial para [DeepSeek](https://chat.deepseek.com/). La versión **1.5.0** está construida con **Rust** y **Tauri 2**: Rust es el lenguaje del núcleo de la aplicación y Tauri es el framework que muestra la web de DeepSeek en el webview nativo del sistema (WebView2 en Windows).
 
-> **Origen del proyecto:** el proyecto original [doxdk/deepseek-desktop](https://github.com/doxdk/deepseek-desktop), hecho con Electron, fue creado por **doxdk** y se publica bajo licencia MIT. Esta versión 1.5.0, reescrita con Rust y Tauri, está mantenida por **WaPeR**.
-
-**Estado de plataformas:**
-
-- **Windows:** disponible (instalador y versión portable).
-- **macOS y Linux:** pendientes de hacer; todavía no hay builds para estos sistemas.
-
----
-
-## 🌟 **¿Por qué DeepSeek Desktop?**
-
 DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña del navegador no siempre es cómodo. Esta aplicación ofrece una ventana independiente, bandeja del sistema, sesión persistente y una base mucho más ligera que Electron, sin renunciar a la web oficial de DeepSeek.
 
----
+> **Origen del proyecto:** el proyecto original [doxdk/deepseek-desktop](https://github.com/doxdk/deepseek-desktop), hecho con Electron, fue creado por **doxdk** y se publica bajo licencia MIT. Esta versión 1.5.0, reescrita con Rust y Tauri, está mantenida por **WaPeR**.
 
-## 🖥️ **Características**
+> **Aviso:** esta es una aplicación no oficial y no está afiliada a DeepSeek. El uso de DeepSeek está sujeto a sus propios términos y condiciones.
+
+## Características
 
 - **Ligera y nativa:** Rust + Tauri 2 con el webview del sistema (WebView2 en Windows), en lugar de empaquetar un navegador completo.
 - **Sesión persistente:** conserva el inicio de sesión y las preferencias entre reinicios.
@@ -35,9 +49,12 @@ DeepSeek es una herramienta muy potente, pero tenerla siempre en una pestaña de
 - **Permisos restringidos:** notificaciones y reproducción automática solo en DeepSeek y proveedores de autenticación; cámara y micrófono solo en DeepSeek; el resto se deniega.
 - **Descargas:** los archivos descargados se guardan en la carpeta Descargas del sistema.
 
----
+## Requisitos
 
-## 📥 **Instalación (Windows)**
+- **Windows:** Windows 10 o posterior con WebView2 Runtime (incluido en Windows 11 y habitual en Windows 10 actualizado).
+- **macOS y Linux:** pendientes de hacer; no hay requisitos ni builds publicados todavía.
+
+## Instalación
 
 Cada release incluye un **instalador** y una **versión portable** para Windows. Elige la que prefieras.
 
@@ -66,7 +83,42 @@ La versión portable no instala nada ni crea entradas en el registro. Ten en cue
 
 Todavía **no existen builds** para macOS ni Linux. Están pendientes de hacer en el futuro; la aplicación está pensada para poder portarse a esos sistemas con Tauri, pero de momento solo se ha probado y empaquetado para Windows.
 
-### Compilar desde el código fuente
+### Verificación de descargas (SHA256)
+
+Cada release incluye un archivo `SHA256SUMS.txt`. Para la versión **1.5.0**:
+
+```text
+0bb43cafbc5902cb691e4c52bbd03e021d3a6f6306b6b01659db1762b490a29b  DeepSeek-1.5.0-Setup.exe
+c3c625f299cba8df57d9912929da22fe972e7b8f82095c699bcde728dcb0a8a6  DeepSeek-1.5.0-Portable.exe
+```
+
+En Windows puedes comprobarlos con PowerShell:
+
+```powershell
+Get-FileHash .\DeepSeek-1.5.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\DeepSeek-1.5.0-Portable.exe -Algorithm SHA256
+```
+
+## Uso
+
+- Al abrir la aplicación se carga la web oficial de DeepSeek en una ventana propia; inicia sesión con tu cuenta como lo harías en el navegador (incluidos Google y Apple).
+- **Cerrar la ventana** no cierra la aplicación: la oculta en la bandeja del sistema.
+- El menú de la bandeja permite **Mostrar DeepSeek**, **Ocultar DeepSeek**, **Recargar DeepSeek**, **Acerca de DeepSeek Desktop** y **Salir de DeepSeek**.
+- El **clic derecho** dentro de la ventana abre el menú contextual localizado (deshacer, rehacer, cortar, copiar, pegar, seleccionar todo y abrir enlaces en el navegador).
+- El **idioma** se detecta automáticamente al arrancar: castellano si el sistema usa `es-*`; inglés en cualquier otro caso. La web de DeepSeek mantiene su propio selector de idioma; si no se adapta automáticamente, puedes cambiarlo desde los ajustes de DeepSeek.
+
+## Privacidad y seguridad
+
+- La aplicación **no recopila datos** ni incluye telemetría propia.
+- Solo carga `https://chat.deepseek.com/` y los dominios necesarios para el inicio de sesión.
+- Las ventanas nuevas que no son de autenticación se envían al navegador del sistema; las ventanas de login permitidas se restringen a los dominios de los proveedores.
+- Los permisos del navegador se limitan a los dominios de DeepSeek y de los proveedores de autenticación.
+- Las herramientas de desarrollo se desactivan en las compilaciones de producción.
+- El identificador de la aplicación en Windows (AUMID) es `com.waper.deepseek`.
+
+## Desarrollo
+
+### Compilar desde fuente
 
 Requisitos: Rust estable (MSVC en Windows), WebView2 Runtime y, opcionalmente, Node.js para usar la CLI de Tauri mediante `npx`.
 
@@ -88,78 +140,18 @@ Requisitos: Rust estable (MSVC en Windows), WebView2 Runtime y, opcionalmente, N
    ```
    Los artefactos se generan en `target/release/deepseek-desktop.exe` y `target/release/bundle/nsis/`.
 
----
+## Notas
 
-## 🛠️ **Requisitos del sistema**
+- **Estado de plataformas:** Windows disponible (instalador y versión portable); macOS y Linux pendientes de hacer, todavía sin builds.
+- **Novedades y releases:** las notas de cada versión se publican en [CHANGELOG.md](CHANGELOG.md); las notas completas de la 1.5.0 están en [docs/releases/v1.5.0.md](docs/releases/v1.5.0.md). Cada release de Windows incluye `DeepSeek-1.5.0-Setup.exe`, `DeepSeek-1.5.0-Portable.exe` y `SHA256SUMS.txt`.
+- **Sin actualización automática:** para actualizar, descarga la nueva versión.
 
-- **Windows:** Windows 10 o posterior con WebView2 Runtime (incluido en Windows 11 y habitual en Windows 10 actualizado).
-- **macOS y Linux:** pendientes de hacer; no hay requisitos ni builds publicados todavía.
+## Créditos
 
----
+- Proyecto original en Electron: [doxdk](https://github.com/doxdk) y **La Cantera Studios**.
+- Versión Tauri/Rust: **WaPeR**.
+- Gracias también a todas las personas que han contribuido con ideas, pruebas y correcciones.
 
-## 🌐 **Idioma**
-
-La aplicación detecta el idioma del sistema al arrancar:
-
-- Si el sistema usa **castellano** (`es-*`), la interfaz local se muestra en castellano y la web de DeepSeek se abre en español.
-- Si usa otro idioma, la interfaz local se muestra en **inglés** y la web de DeepSeek sigue el idioma del sistema.
-- La web de DeepSeek mantiene su propio selector de idioma; si no se adapta automáticamente, puedes cambiarlo desde los ajustes de DeepSeek.
-
----
-
-## 🔒 **Privacidad y seguridad**
-
-- La aplicación **no recopila datos** ni incluye telemetría propia.
-- Solo carga `https://chat.deepseek.com/` y los dominios necesarios para el inicio de sesión.
-- Las ventanas nuevas que no son de autenticación se envían al navegador del sistema; las ventanas de login permitidas se restringen a los dominios de los proveedores.
-- Los permisos del navegador se limitan a los dominios de DeepSeek y de los proveedores de autenticación.
-- Las herramientas de desarrollo se desactivan en las compilaciones de producción.
-- El identificador de la aplicación en Windows (AUMID) es `com.waper.deepseek`.
-
-> **Aviso:** esta es una aplicación no oficial y no está afiliada a DeepSeek. El uso de DeepSeek está sujeto a sus propios términos y condiciones.
-
----
-
-## 🔐 **Verificación de descargas (SHA256)**
-
-Cada release incluye un archivo `SHA256SUMS.txt`. Para la versión **1.5.0**:
-
-```text
-0bb43cafbc5902cb691e4c52bbd03e021d3a6f6306b6b01659db1762b490a29b  DeepSeek-1.5.0-Setup.exe
-c3c625f299cba8df57d9912929da22fe972e7b8f82095c699bcde728dcb0a8a6  DeepSeek-1.5.0-Portable.exe
-```
-
-En Windows puedes comprobarlos con PowerShell:
-
-```powershell
-Get-FileHash .\DeepSeek-1.5.0-Setup.exe -Algorithm SHA256
-Get-FileHash .\DeepSeek-1.5.0-Portable.exe -Algorithm SHA256
-```
-
----
-
-## 📝 **Novedades y releases**
-
-Las notas de cada versión se publican en [CHANGELOG.md](CHANGELOG.md). Las notas completas de la 1.5.0 están en [docs/releases/v1.5.0.md](docs/releases/v1.5.0.md).
-
-Cada release de Windows incluye:
-
-- `DeepSeek-1.5.0-Setup.exe` — instalador NSIS para Windows.
-- `DeepSeek-1.5.0-Portable.exe` — versión portable sin instalación.
-- `SHA256SUMS.txt` — hashes SHA256 de los ejecutables.
-
----
-
-## 🙏 **Agradecimientos**
-
-Gracias a [doxdk](https://github.com/doxdk) y a **La Cantera Studios** por el proyecto original en Electron, y a todas las personas que han contribuido con ideas, pruebas y correcciones.
-
----
-
-## 📜 **Licencia**
+## Licencia
 
 Este proyecto se distribuye bajo la **licencia MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
-
----
-
-Versión Tauri/Rust hecha por **WaPeR**, basada en el proyecto original de **doxdk**.
