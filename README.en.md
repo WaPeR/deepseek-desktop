@@ -7,10 +7,10 @@
 <p align="center"><strong>DeepSeek in its own window, light and native with Rust + Tauri 2.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/WaPeR/deepseek-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/WaPeR/deepseek-desktop?style=flat-square&amp;color=7b5cff&amp;label=release" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ee6a8?style=flat-square" alt="License: MIT"></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/platform-Windows-0078d4?style=flat-square" alt="Platform: Windows"></a>
-  <a href="#development"><img src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%202-dea584?style=flat-square&amp;logo=rust&amp;logoColor=white" alt="Built with Rust + Tauri 2"></a>
+  <a href="https://github.com/WaPeR/deepseek-desktop/releases/latest"><img src="docs/badges/release.svg" alt="Release"></a>
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: MIT"></a>
+  <a href="#requirements"><img src="docs/badges/platform.svg" alt="Platform: Windows"></a>
+  <a href="#development"><img src="docs/badges/built-with.svg" alt="Built with Rust + Tauri 2"></a>
 </p>
 
 <p align="center"><a href="README.md">Español</a> · <strong>English</strong></p>
